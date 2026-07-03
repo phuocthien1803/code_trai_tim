@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>TRAI TIM</title>
+    <meta charset="UTF-8" />
+    <meta name="Keywords" content="Mã code trái tim, lập trình viên tỏ tình" />
+    <meta
+      name="Description"
+      content="Mã code trái tim, file HTML, dự án code trái tim trên GitHub"
+    />
+    <link rel="shortcut icon" href="../picture/爱心.png" type="image/x-icon" />
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+
+      body {
+        background-color: pink;
+        cursor: pointer;
+        /* Ngăn thanh cuộn xuất hiện */
+        overflow: hidden; 
+      }
+
+      /* --- CSS CHO MÀN HÌNH HỘP QUÀ --- */
+      #gift-screen {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 100;
+        background-color: pink;
+        transition: opacity 1s ease;
+      }
+      
+      .gift {
+        position: relative;
+        width: 150px;
+        height: 150px;
+        cursor: pointer;
+        animation: bounceGift 2s infinite;
+      }
+
+      /* Hiệu ứng nhấp nhô cho hộp quà */
+      @keyframes bounceGift {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+      }
+
+      .gift.open {
+        animation: none;
+        pointer-events: none;
+      }
+
+      .gift-box {
+        width: 150px;
+        height: 100px;
+        background: #e74c3c;
+        position: absolute;
+        bottom: 0;
+        border-radius: 5px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      }
+
+      /* Dây ruy băng dọc của thân hộp */
+      .gift-box::after {
+        content: '';
+        position: absolute;
+        width: 30px;
+        height: 100%;
+        background: #f1c40f;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .gift-lid {
+        width: 160px;
+        height: 40px;
+        background: #c0392b;
+        position: absolute;
+        bottom: 100px;
+        left: -5px;
+        border-radius: 5px;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        transition: all 0.6s ease-in;
+        z-index: 2;
+      }
+
+      /* Dây ruy băng trên nắp */
+      .gift-lid::after {
+        content: '';
+        position: absolute;
+        width: 30px;
+        height: 100%;
+        background: #f1c40f;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      /* Chiếc Nơ */
+      .bow {
+        position: absolute;
+        top: -25px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 30px;
+      }
+
+      .bow::before, .bow::after {
+        content: '';
+        position: absolute;
+        width: 40px;
+        height: 30px;
+        border: 8px solid #f1c40f;
+        border-radius: 50% 50% 0 50%;
+        box-sizing: border-box;
+        top: 0;
+      }
+
+      .bow::before {
+        left: 0;
+        transform: rotate(45deg);
+      }
+
+      .bow::after {
+        right: 0;
+        transform: rotate(-45deg);
+        border-radius: 50% 50% 50% 0;
+      }
+
+      .bow-center {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        background: #f1c40f;
+        border-radius: 50%;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+      }
+
+      /* Hiệu ứng nắp bật ra khi click */
+      .gift.open .gift-lid {
+        transform: translateY(-100px) rotate(-20deg);
+        opacity: 0;
+      }
+
+      .click-text {
+        margin-top: 30px;
+        font-family: "Love Ya Like A Sister", cursive, sans-serif;
+        font-size: 24px;
+        color: #c70012;
+        animation: pulse 1.5s infinite;
+        transition: opacity 0.5s ease;
+      }
+
+      .gift.open + .click-text {
+        opacity: 0;
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.6; transform: scale(1.05); }
+      }
+
+      /* --- CSS CHO MÀN HÌNH TRÁI TIM --- */
+      #heart-screen {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0; /* Bị ẩn đi lúc đầu */
+        pointer-events: none; /* Không nhận click khi đang bị ẩn */
+        transition: opacity 1.5s ease;
+      }
+
+      #frame {
+        position: relative;
+        width: 400px;
+        height: 300px;
+      }
+
+      .left,
+      .right {
+        top: 0;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+      }
+
+      .left {
+        left: 35px;
+      }
+
+      .right {
+        right: 35px;
+        z-index: -1;
+      }
+
+      .bottom {
+        bottom: 36px;
+        left: 100px;
+        width: 200px;
+        height: 200px;
+        transform: rotate(45deg);
+        z-index: -1;
+      }
+
+      .heart {
+        position: absolute;
+        box-shadow: 0 0 40px #d5093c;
+        animation: beat 0.4s ease infinite normal;
+        background: linear-gradient(-90deg, #f50a45 0%, #d5093c 40%);
+      }
+
+      @keyframes beat {
+        0% {
+          transform: scale(1) rotate(225deg);
+          box-shadow: 0 0 40px #d5093c;
+        }
+        50% {
+          transform: scale(1.1) rotate(225deg);
+          box-shadow: 0 0 70px #d5093c;
+        }
+        100% {
+          transform: scale(1) rotate(225deg);
+          box-shadow: 0 0 40px #d5093c;
+        }
+      }
+
+      .word {
+        position: absolute;
+        width: 100%;
+        bottom: -60px;
+        text-align: center;
+        font-family: "Love Ya Like A Sister", cursive;
+        font-size: 40px;
+        color: #c70012;
+      }
+
+      /* --- CSS CHO ẢNH BÊN PHẢI --- */
+      #proposal-scene {
+        position: absolute;
+        /* Đặt khu vực ảnh nằm giữa khoảng trống bên phải */
+        right: 10%; 
+        top: 50%;
+        transform: translateY(-50%); /* Căn chính giữa theo chiều dọc */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 10;
+        opacity: 0;
+      }
+
+      /* Lớp CSS này sẽ được thêm bằng Javascript để làm bức ảnh hiện ra sau khi mở quà */
+      #proposal-scene.show-proposal {
+        animation: fadeInProposal 2s ease forwards;
+        animation-delay: 1.5s; 
+      }
+
+      @keyframes fadeInProposal {
+        from { opacity: 0; transform: translateY(-40%); }
+        to { opacity: 1; transform: translateY(-50%); }
+      }
+
+      .couple-img {
+        width: 300px; /* Làm cho bức ảnh to bự ra */
+        max-width: 28vw; /* Đảm bảo không đè lên trái tim trên màn hình nhỏ */
+        border: 8px solid white; /* Tạo khung viền giống ảnh polaroid */
+        border-radius: 12px; /* Bo góc nhẹ */
+        box-shadow: 0 10px 25px rgba(231, 76, 60, 0.4); /* Đổ bóng lãng mạn */
+        object-fit: cover;
+        animation: floatCouple 3s infinite alternate ease-in-out;
+      }
+
+      @keyframes floatCouple {
+        0% { transform: translateY(0px); }
+        100% { transform: translateY(-12px); }
+      }
+
+      /* Hiệu ứng trái tim bay lên */
+      .mini-heart {
+        position: absolute;
+        top: -30px;
+        font-size: 30px;
+        color: #ff4d6d;
+        opacity: 0;
+        animation: floatHeart 2.5s infinite ease-in;
+      }
+
+      .mini-heart:nth-child(2) {
+        left: 30%;
+        font-size: 22px;
+        animation-delay: 1.2s;
+        animation-duration: 3s;
+      }
+
+      @keyframes floatHeart {
+        0% { transform: translateY(0) scale(0.8); opacity: 1; }
+        100% { transform: translateY(-70px) scale(1.2); opacity: 0; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- CHỖ THÊM NHẠC NỀN -->
+    <!-- Mình đã xóa chữ "autoplay", nhạc sẽ tự chạy khi click vào hộp quà -->
+    <audio id="bg-music" src="Có Chút Ngọt Ngào _ 有点甜.mp3" loop></audio>
+
+    <!-- MÀN HÌNH HỘP QUÀ (Sẽ hiển thị đầu tiên) -->
+    <div id="gift-screen">
+      <div class="gift" onclick="openGift()">
+        <div class="gift-lid">
+          <div class="bow">
+            <div class="bow-center"></div>
+          </div>
+        </div>
+        <div class="gift-box"></div>
+      </div>
+      <div class="click-text">Nhấn để mở quà nhé!</div>
+    </div>
+
+    <!-- MÀN HÌNH TRÁI TIM VÀ CẶP ĐÔI -->
+    <div id="heart-screen">
+      
+      <!-- KHUNG TRÁI TIM GIỮA MÀN HÌNH -->
+      <div id="frame">
+        <div class="heart left"></div>
+        <div class="heart right"></div>
+        <div class="heart bottom"></div>
+        <b class="word">I Love you Mi Mi</b>
+      </div>
+
+      <!-- CẢNH CẦU HÔN BÊN PHẢI -->
+      <div id="proposal-scene">
+        <!-- Hiệu ứng trái tim bay lên từ ảnh -->
+        <div class="mini-heart">❤️</div>
+        <div class="mini-heart">💖</div>
+        <!-- Hình ảnh đồ họa -->
+        <img class="couple-img" src="img.png" alt="Cầu hôn" />
+      </div>
+
+      <!-- HOA HỒNG BÊN TRÁI -->
+      <canvas id="canvas" style="position: absolute; top: 100px; left: 0; z-index: -2; pointer-events: none;"></canvas>
+    </div>
+
+    <script>
+      // Hàm xử lý mở quà và chuyển cảnh
+      function openGift() {
+        var gift = document.querySelector('.gift');
+        var giftScreen = document.getElementById('gift-screen');
+        var heartScreen = document.getElementById('heart-screen');
+        var proposalScene = document.getElementById('proposal-scene');
+        var audio = document.getElementById('bg-music');
+        
+        // Phát nhạc khi mở quà (Vượt rào cản chặn âm thanh của trình duyệt)
+        if (audio.paused) {
+          audio.play();
+        }
+
+        // Chạy animation mở hộp quà (bật nắp)
+        gift.classList.add('open');
+        
+        // Đợi 0.8 giây cho nắp mở lên xong, làm mờ màn hình quà và hiện trái tim
+        setTimeout(function() {
+          giftScreen.style.opacity = '0';
+          heartScreen.style.opacity = '1';
+          // Cho phép tương tác với màn hình trái tim sau khi hiện ra
+          heartScreen.style.pointerEvents = 'auto'; 
+
+          // Kích hoạt animation hiện cảnh cầu hôn
+          proposalScene.classList.add('show-proposal');
+        }, 800);
+
+        // Sau 1.8 giây, ẩn hẳn khung hộp quà để không bị chắn màn hình
+        setTimeout(function() {
+          giftScreen.style.display = 'none';
+        }, 1800);
+      }
+
+      // ------------------------------------
+      // Mã vẽ hiệu ứng bụi hoa hồng 3D gốc
+      // ------------------------------------
+      var b = document.body;
+      var c = document.getElementsByTagName("canvas")[0];
+      var a = c.getContext("2d");
+      
+      c.width = window.innerWidth;
+      c.height = window.innerHeight;
+      f = 600;
+      h = -250;
+
+      with ((m = Math)) (C = cos), (S = sin), (P = pow), (R = random);
+
+      function p(a, b, c) {
+        if (c > 60)
+          return [
+            S(a * 7) * (13 + 5 / (0.2 + P(b * 4, 4))) - S(b) * 50,
+            b * f + 50,
+            625 + C(a * 7) * (13 + 5 / (0.2 + P(b * 4, 4))) + b * 400,
+            a * 1 - b / 2,
+            a,
+          ];
+        A = a * 2 - 1;
+        B = b * 2 - 1;
+        if (A * A + B * B < 1) {
+          if (c > 37) {
+            n = (j = c & 1) ? 6 : 4;
+            o = 0.5 / (a + 0.01) + C(b * 125) * 3 - a * 300;
+            w = b * h;
+            return [
+              o * C(n) + w * S(n) + j * 610 - 390,
+              o * S(n) - w * C(n) + 550 - j * 350,
+              1180 + C(B + A) * 99 - j * 300,
+              0.4 -
+                a * 0.1 +
+                P(1 - B * B, -h * 6) * 0.15 -
+                a * b * 0.4 +
+                C(a + b) / 5 +
+                P(C((o * (a + 1) + (B > 0 ? w : -w)) / 25), 30) *
+                  0.1 *
+                  (1 - B * B),
+              o / 1e3 + 0.7 - o * w * 3e-6,
+            ];
+          }
+          if (c > 32) {
+            c = c * 1.16 - 0.15;
+            o = a * 45 - 20;
+            w = b * b * h;
+            z = o * S(c) + w * C(c) + 620;
+            return [
+              o * C(c) - w * S(c),
+              28 + C(B * 0.5) * 99 - b * b * b * 60 - z / 2 - h,
+              z,
+              (b * b * 0.3 + P(1 - A * A, 7) * 0.15 + 0.3) * b,
+              b * 0.7,
+            ];
+          }
+          o = A * (2 - b) * (80 - c * 2);
+          w =
+            99 -
+            C(A) * 120 -
+            C(b) * (-h - c * 4.9) +
+            C(P(1 - b, 7)) * 50 +
+            c * 2;
+          z = o * S(c) + w * C(c) + 700;
+          return [
+            o * C(c) - w * S(c),
+            B * 99 - C(P(b, 7)) * 50 - c / 3 - z / 1.35 + 450,
+            z,
+            (1 - b / 1.2) * 0.9 + a * 0.1,
+            P(1 - b, 20) / 4 + 0.05,
+          ];
+        }
+      }
+      
+      setInterval(
+        'for(i=0;i<1e4;i++)if(s=p(R(),R(),i%46/.74)){z=s[2];x=~~(s[0]*f/z-h);y=~~(s[1]*f/z-h);if(!m[q=y*f+x]|m[q]>z)m[q]=z,a.fillStyle="rgb("+~(s[3]*h)+","+~(s[4]*h)+","+~(s[3]*s[3]*-80)+")",a.fillRect(x,y,1,1)}',
+        0
+      );
+    </script>
+  </body>
+</html>
